@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Type-checks Riftborn.Unity and Riftborn.Editor without a Unity install.
+
+    WHAT THIS CATCHES: typos, missing usings, wrong argument counts and types, renamed members
+    inside our own code — the great majority of breakages, in about two seconds.
+
+    WHAT THIS DOES NOT CATCH: a member that exists in UnityStubs.cs but not in real Unity.
+    The stubs are our model of the engine API, not the engine. A green build here means
+    "consistent with what we believe Unity exposes", never "verified against Unity".
+    Opening the project in the editor remains the only authority.
+
+    When Unity reports a compile error this passed, fix the stub in the same commit —
+    otherwise the same mistake will pass again.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>Riftborn.UnityTypeCheck</AssemblyName>
+    <NoWarn>CS0108;CS0169;CS0414;CS0649;CS0660;CS0661;CS0067;CS0109;CS0282</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)UnityStubs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../Assets/Game/Core/**/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../Assets/Game/Unity/**/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../Assets/Game/Editor/**/*.cs" />
+  </ItemGroup>
+
+</Project>

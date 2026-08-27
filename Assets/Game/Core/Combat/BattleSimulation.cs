@@ -526,7 +526,9 @@ namespace Riftborn.Core.Combat
                 target.Id,
                 0f,
                 false,
-                attacker.BasicAttackDamageType));
+                attacker.BasicAttackDamageType,
+                null,
+                DamageTag.BasicAttack));
 
             var packet = new DamagePacket(
                 attacker,
@@ -567,7 +569,8 @@ namespace Riftborn.Core.Combat
                     0f,
                     false,
                     packet.DamageType,
-                    packet.Label));
+                    packet.Label,
+                    packet.Tags));
 
                 FireTriggers(target, TriggerKind.OnDodge, source);
                 return result;
@@ -598,7 +601,8 @@ namespace Riftborn.Core.Combat
                 result.Amount,
                 result.Crit,
                 packet.DamageType,
-                packet.Label));
+                packet.Label,
+                packet.Tags));
 
             if (source != null && healthLost > 0f)
             {

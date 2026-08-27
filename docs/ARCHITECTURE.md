@@ -222,3 +222,16 @@ dotnet run --project tools/CoreTests
 ```
 
 This is the CI gate. It needs no Unity licence, no GPU, no network.
+
+`tools/UnityTypeCheck` does the same for the Unity-facing assemblies, compiling them against a
+hand-written stub of the engine API. It catches our own mistakes; it cannot catch a stub that
+misrepresents Unity. Treat a green build as "self-consistent", not "verified" — see the header
+comment in that project.
+
+### Balance is measured, not guessed
+
+`dotnet run --project tools/CoreTests -- --balance` simulates hundreds of complete runs and
+reports encounter pacing, clear rate and build growth against the targets in MVP_SCOPE.md.
+It models two players — one picking at random, one reading the cards — because a loop is only
+healthy when both land in a sane band. Any change to content numbers should be justified by
+its output.

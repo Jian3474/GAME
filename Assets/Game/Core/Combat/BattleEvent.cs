@@ -37,7 +37,8 @@ namespace Riftborn.Core.Combat
             float amount = 0f,
             bool isCrit = false,
             DamageType damageType = DamageType.Physical,
-            string label = null)
+            string label = null,
+            DamageTag tags = DamageTag.None)
         {
             Type = type;
             SourceId = sourceId;
@@ -46,6 +47,7 @@ namespace Riftborn.Core.Combat
             IsCrit = isCrit;
             DamageType = damageType;
             Label = label;
+            Tags = tags;
         }
 
         public BattleEventType Type { get; }
@@ -64,6 +66,12 @@ namespace Riftborn.Core.Combat
 
         /// <summary>Ability name, status name, or outcome text. May be null.</summary>
         public string Label { get; }
+
+        /// <summary>
+        /// How the damage was classified. Presentation styles a bleed tick differently from a
+        /// basic attack, and reading the tags is exact where matching on the label was guesswork.
+        /// </summary>
+        public DamageTag Tags { get; }
     }
 
     public interface IBattleEventSink

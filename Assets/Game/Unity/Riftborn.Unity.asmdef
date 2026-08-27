@@ -2,8 +2,7 @@
     "name": "Riftborn.Unity",
     "rootNamespace": "Riftborn.Unity",
     "references": [
-        "Riftborn.Core",
-        "Unity.TextMeshPro"
+        "Riftborn.Core"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

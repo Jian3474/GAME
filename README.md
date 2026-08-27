@@ -22,6 +22,7 @@ See [`docs/MVP_SCOPE.md`](docs/MVP_SCOPE.md) for what is done and what is next.
 - 15 roguelike cards + 1 synergy, all data-driven
 - Statuses, triggers, summons, conditional damage amps, shields, lifesteal
 - Deterministic 20 Hz auto-battle simulation
+- Playable Unity prototype: HUD, battle view, card select and run summary, built in code
 - 73 passing Core tests, runnable without Unity
 
 ## Layout
@@ -40,13 +41,21 @@ The split between `Core` and `Unity` is enforced by the compiler
 (`Riftborn.Core.asmdef` sets `noEngineReferences: true`) and is the load-bearing
 decision of the project — see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §1.
 
-## Running the tests
+## Checks
 
-No Unity licence, GPU or network needed:
+Neither needs a Unity licence, a GPU or a network:
 
 ```bash
-dotnet run --project tools/CoreTests          # 73 tests, ~0.2s
+dotnet run   --project tools/CoreTests        # 73 rules tests, ~0.3s
+dotnet build --project tools/UnityTypeCheck   # type-checks the Unity + Editor assemblies
 ```
+
+`tools/UnityTypeCheck` compiles `Assets/Game/Unity` and `Assets/Game/Editor` against a
+hand-written stub of the Unity API. It catches typos, missing usings and wrong signatures in
+seconds. It **cannot** catch a member that exists in the stub but not in real Unity — a green
+build means "consistent with what we believe Unity exposes", not "verified against Unity".
+Opening the project in the editor is still the only authority. If Unity rejects something this
+passed, fix the stub in the same commit.
 
 ## Running the balance probe
 

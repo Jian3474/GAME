@@ -40,6 +40,7 @@ sysinfo.txt
 tools/**/bin/
 tools/**/obj/
 !tools/CoreTests/Riftborn.CoreTests.csproj
+!tools/UnityTypeCheck/Riftborn.UnityTypeCheck.csproj
 
 # ---- OS ----
 .DS_Store

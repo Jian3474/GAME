@@ -60,6 +60,8 @@ Foundation (Rng, math)
 | 15 | Hero level / XP / Power | `Core/Progression` |
 | 16 | Save DTOs + `ISaveStore` abstraction | `Core/Save` |
 | 17 | Unity presentation, HUD, card select screen | `Unity/Presentation`, `Unity/UI` |
+| 18 | ScriptableObject authoring layer + content generator | `Unity/Content`, `Game/Editor` |
+| 19 | Headless balance probe over complete runs | `tools/CoreTests` |
 
 ### Next — Stage 2 (completes the MVP list)
 
@@ -76,6 +78,22 @@ Shop · Pet · Mount · Guild · Arena · Season Pass · Monetisation · Endless
 Architecture supports all of them. None gets a line of code until Stage 1 is *fun*.
 
 ---
+
+## Measured balance
+
+From `dotnet run --project tools/CoreTests -- --balance`, 400 runs per strategy:
+
+| | Random picks | Reads the cards |
+|---|---|---|
+| Clear rate | 21% | **54%** |
+| Runs reaching a synergy | 3% | 26% |
+| Build growth (boss DPS / encounter-1 DPS) | 2.25x | **2.63x** |
+| Health entering the boss | 61% | 81% |
+
+Encounter pacing: normal **9.2s**, elite **18.7s**, boss **27s**. A full run is 2-3 minutes.
+
+The gap between the two columns is the design working: the game is playable without thinking
+and meaningfully better when you do. Re-run the probe after any change to `StarterContent`.
 
 ## Definition of "fun" for Stage 1
 
