@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Compiles Riftborn.Core outside Unity so the rules layer can be built and tested in CI
+    with no Unity licence, no GPU and no editor. This project links the Core sources
+    directly rather than referencing a built assembly, so it always tests what is on disk.
+
+    The test files under Assets/Tests/EditMode are shared with Unity's NUnit runner;
+    NUnitShim.cs supplies just enough of the NUnit surface for them to compile here.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>Riftborn.CoreTests</RootNamespace>
+    <AssemblyName>Riftborn.CoreTests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningsAsErrors />
+    <NoWarn>CS0169;CS0414</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../../Assets/Game/Core/**/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../Assets/Tests/EditMode/**/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" />
+  </ItemGroup>
+
+</Project>
